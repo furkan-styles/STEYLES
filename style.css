@@ -1,0 +1,181 @@
+/* =========================================
+   NEXUSHOST QUIZ - KURUMSAL TASARIM
+   ========================================= */
+
+/* 1. Genel Sayfa Düzeni */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* MARKAYA UYGUN DEĞİŞİKLİK: Nexus Laciverti Degrade Arka Plan */
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+/* 2. Ana Kutu (Container) */
+.app-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    border: none;
+    border-radius: 16px; /* Modern yuvarlak köşeler */
+    /* Gölgeyi biraz daha yumuşattık */
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25); 
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    /* Üst tarafa ince bir turuncu çizgi (Marka vurgusu) */
+    border-top: 6px solid #f39c12; 
+}
+
+/* 3. Ekran Yönetimi */
+.screen {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Başlıklar */
+h1 { 
+    color: #1a252f; /* Nexus Laciverti */
+    font-size: 2rem; 
+    font-weight: 800;
+    margin-bottom: 10px; 
+}
+
+h2 { 
+    color: #34495e; 
+    font-size: 1.3rem; 
+    font-weight: 600; 
+    margin-bottom: 25px; 
+}
+
+p { color: #636e72; line-height: 1.6; }
+
+/* 4. Buton Tasarımları (Nexus Turuncusu) */
+.btn {
+    padding: 16px 32px;
+    cursor: pointer;
+    /* MARKAYA UYGUN DEĞİŞİKLİK: Turuncu Gradient */
+    background: linear-gradient(to right, #f39c12, #e67e22);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 15px rgba(243, 156, 18, 0.3); /* Turuncu gölge */
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px rgba(243, 156, 18, 0.5);
+    background: linear-gradient(to right, #e67e22, #d35400);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+/* 5. Şıklar (Seçenekler) */
+#options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-btn {
+    padding: 15px 20px;
+    text-align: left;
+    cursor: pointer;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #2d3436;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+/* Şıkların üzerine gelince: Hafif Lacivert/Mavi ton */
+.option-btn:hover {
+    background-color: #ecf0f1;
+    border-color: #1a252f;
+    color: #1a252f;
+    padding-left: 25px;
+}
+
+/* 6. Sonuç Ekranı Skoru */
+#final-score {
+    font-size: 3.5rem;
+    color: #f39c12; /* Skoru Turuncu yaptık, dikkat çeksin */
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+/* Şıkların normal hali: Beyaz ve Sade */
+#options-container .btn {
+    background: #ffffff; /* Bembeyaz zemin */
+    color: #2c3e50;      /* Koyu Lacivert Yazı (Okunaklı) */
+    border: 2px solid #e2e8f0; /* Çok açık gri, zarif çerçeve */
+    border-radius: 12px; /* Hafif yuvarlak köşeler */
+    text-align: left;    /* Yazılar ortada değil, solda dursun */
+    padding: 15px 20px;  /* İç boşluk */
+    margin-top: 10px;    /* Butonlar birbirine yapışmasın */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Çok hafif gölge */
+    transition: all 0.2s ease; /* Yumuşak geçiş efekti */
+}
+
+/* Şıkların üzerine gelince (Hover): Marka Rengi Devreye Girsin */
+#options-container .btn:hover {
+    border-color: #f39c12;       /* Çerçeve Turuncu olsun */
+    background-color: #fffbf2;   /* Zemin çok çok açık krem/turuncu olsun */
+    color: #d35400;              /* Yazı rengi koyu turuncuya dönsün */
+    transform: translateX(5px);  /* Buton hafifçe sağa kaysın (Hareket hissi) */
+    box-shadow: 0 4px 10px rgba(243, 156, 18, 0.15); /* Turuncu gölge parlasın */
+}
+
+/* Tıklanma anı (Active) */
+#options-container .btn:active {
+    background-color: #f39c12;
+    color: white;
+    transform: scale(0.98);
+}
+body {
+    background-color: #0f172a !important; /* Çok koyu, elit bir gece mavisi */
+    
+    /* 1. Üstten hafif turuncu ışık vurması */
+    /* 2 ve 3. İncecik yazılım/mühendislik ızgara (grid) çizgileri */
+    background-image: 
+        radial-gradient(circle at 50% 0%, rgba(243, 156, 18, 0.15), transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) !important;
+        
+    background-size: 100% 100%, 40px 40px, 40px 40px !important;
+    background-attachment: fixed !important;
+}
+
+/* Sınav kutusunun arkasına "Süzülme ve Parlama" (Glow) efekti ekliyoruz */
+.app-container {
+    box-shadow: 0 0 50px rgba(243, 156, 18, 0.25) !important; /* Turuncu premium parlama */
+    border-top: 4px solid #f39c12 !important; /* Üstte ince bir turuncu marka çizgisi */
+}
